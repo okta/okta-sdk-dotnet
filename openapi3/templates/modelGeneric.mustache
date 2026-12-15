@@ -49,8 +49,18 @@
         {{#deprecated}}
         [Obsolete]
         {{/deprecated}}
-        
+        {{#vendorExtensions.x-sync-parent}}
+        public new {{{datatypeWithEnum}}} {{name}}
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.{{name}} == null ? null : new {{{datatypeWithEnum}}}(base.{{name}});
+            set => base.{{name}} = value?.Value;
+        }
+        {{/vendorExtensions.x-sync-parent}}
+        {{^vendorExtensions.x-sync-parent}}
+
         public {{#vendorExtensions.x-override-parent}}new {{/vendorExtensions.x-override-parent}}{{{complexType}}}{{^complexType}}{{{datatypeWithEnum}}}{{/complexType}}{{^isContainer}}{{^required}}{{^isEnum}}?{{/isEnum}}{{/required}}{{/isContainer}} {{name}} { get; set; }
+        {{/vendorExtensions.x-sync-parent}}
         {{#vendorExtensions.x-override-parent}}
 
         /// <summary>
@@ -171,7 +181,27 @@
         {{#deprecated}}
         [Obsolete]
         {{/deprecated}}
+        {{#vendorExtensions.x-sync-parent}}
+        public new {{{dataType}}} {{name}}
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get { if (base.{{name}} is Newtonsoft.Json.Linq.JToken token) { base.{{name}} = token.ToObject<{{{dataType}}}>(); } return base.{{name}} as {{{dataType}}}; } // convert once and cache so later reads and mutations hit the same instance
+            set => base.{{name}} = value;
+        }
+        {{/vendorExtensions.x-sync-parent}}
+        {{#vendorExtensions.x-sync-parent-type}}
+        public new {{{dataType}}} {{name}}
+        {
+            // Kept as {{{dataType}}} for binary compatibility; backed by the base class property so the value is visible through a base-typed reference.
+            get => base.{{name}};
+            set => base.{{name}} = value == null ? null : value as {{{vendorExtensions.x-sync-parent-type}}} ?? new {{{vendorExtensions.x-sync-parent-type}}}(value.ToString());
+        }
+        {{/vendorExtensions.x-sync-parent-type}}
+        {{^vendorExtensions.x-sync-parent}}
+        {{^vendorExtensions.x-sync-parent-type}}
         public {{{dataType}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        {{/vendorExtensions.x-sync-parent-type}}
+        {{/vendorExtensions.x-sync-parent}}
 
         {{#isReadOnly}}
         /// <summary>
