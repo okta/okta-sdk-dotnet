@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Created** | **DateTimeOffset** | Timestamp when the factor was enrolled | [optional] [readonly] 
+**FactorType** | [**UserFactorType**](UserFactorType.md) |  | [optional] 
 **Id** | **string** | ID of the factor | [optional] [readonly] 
 **LastUpdated** | **DateTimeOffset** | Timestamp when the factor was last updated | [optional] [readonly] 
 **Status** | [**UserFactorStatus**](UserFactorStatus.md) |  | [optional] 
@@ -12,7 +13,6 @@ Name | Type | Description | Notes
 **Embedded** | **Dictionary&lt;string, Object&gt;** |  | [optional] [readonly] 
 **Links** | [**UserFactorLinks**](UserFactorLinks.md) |  | [optional] 
 **FactorProfileId** | **string** | ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id&#x3D;ext-mfa-totp). | [optional] 
-**FactorType** | **Object** |  | [optional] 
 **Profile** | [**UserFactorTokenHOTPProfile**](UserFactorTokenHOTPProfile.md) |  | [optional] 
 **Provider** | **string** |  | [optional] 
 

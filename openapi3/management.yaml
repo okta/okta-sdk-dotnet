@@ -77534,11 +77534,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: call
             profile:
-              $ref: '#/components/schemas/UserFactorCallProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorCallProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
     UserFactorCallProfile:
@@ -77562,11 +77563,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: email
             profile:
-              $ref: '#/components/schemas/UserFactorEmailProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorEmailProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
     UserFactorEmailProfile:
@@ -77615,8 +77617,11 @@ components:
         - type: object
           properties:
             profile:
-              $ref: '#/components/schemas/UserFactorPushProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorPushProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
     UserFactorPushProfile:
@@ -77761,11 +77766,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: sms
             profile:
-              $ref: '#/components/schemas/UserFactorSMSProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorSMSProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
     UserFactorSMSProfile:
@@ -77783,11 +77789,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: question
             profile:
-              $ref: '#/components/schemas/UserFactorSecurityQuestionProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorSecurityQuestionProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
     UserFactorSecurityQuestionProfile:
@@ -77880,11 +77887,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: token
             profile:
-              $ref: '#/components/schemas/UserFactorTokenProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorTokenProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - RSA
                 - SYMANTEC
@@ -77910,11 +77918,12 @@ components:
             factorProfileId:
               description: ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id=ext-mfa-totp).
               type: string
-            factorType:
-              example: token:hotp
             profile:
-              $ref: '#/components/schemas/UserFactorTokenHOTPProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorTokenHOTPProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - CUSTOM
     UserFactorTokenHOTPProfile:
@@ -77930,11 +77939,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: token:hardware
             profile:
-              $ref: '#/components/schemas/UserFactorTokenProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorTokenProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - YUBICO
             verify:
@@ -77957,11 +77967,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: token:software:totp
             profile:
-              $ref: '#/components/schemas/UserFactorTokenProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorTokenProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - OKTA
                 - GOOGLE
@@ -78012,11 +78023,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: u2f
             profile:
-              $ref: '#/components/schemas/UserFactorU2FProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorU2FProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - FIDO
     UserFactorU2FProfile:
@@ -78198,11 +78210,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: web
             profile:
-              $ref: '#/components/schemas/UserFactorWebProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorWebProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - DUO
     UserFactorWebAuthn:
@@ -78211,11 +78224,12 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
-            factorType:
-              example: webauthn
             profile:
-              $ref: '#/components/schemas/UserFactorWebAuthnProfile'
+              allOf:
+                - $ref: '#/components/schemas/UserFactorWebAuthnProfile'
+              x-sync-parent: true
             provider:
+              x-sync-parent: true
               enum:
                 - FIDO
     UserFactorWebAuthnProfile:

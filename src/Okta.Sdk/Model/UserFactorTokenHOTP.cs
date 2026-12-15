@@ -86,8 +86,12 @@ namespace Okta.Sdk.Model
         /// Gets or Sets Provider
         /// </summary>
         [DataMember(Name = "provider", EmitDefaultValue = true)]
-        
-        public ProviderEnum Provider { get; set; }
+        public new ProviderEnum Provider
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Provider == null ? null : new ProviderEnum(base.Provider);
+            set => base.Provider = value?.Value;
+        }
         
         /// <summary>
         /// ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id&#x3D;ext-mfa-totp).
@@ -97,16 +101,15 @@ namespace Okta.Sdk.Model
         public string FactorProfileId { get; set; }
 
         /// <summary>
-        /// Gets or Sets FactorType
-        /// </summary>
-        [DataMember(Name = "factorType", EmitDefaultValue = true)]
-        public Object FactorType { get; set; }
-
-        /// <summary>
         /// Gets or Sets Profile
         /// </summary>
         [DataMember(Name = "profile", EmitDefaultValue = true)]
-        public UserFactorTokenHOTPProfile Profile { get; set; }
+        public new UserFactorTokenHOTPProfile Profile
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Profile is Newtonsoft.Json.Linq.JToken token ? token.ToObject<UserFactorTokenHOTPProfile>() : base.Profile as UserFactorTokenHOTPProfile;
+            set => base.Profile = value;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -118,7 +121,6 @@ namespace Okta.Sdk.Model
             sb.Append("class UserFactorTokenHOTP {\n");
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  FactorProfileId: ").Append(FactorProfileId).Append("\n");
-            sb.Append("  FactorType: ").Append(FactorType).Append("\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
             sb.Append("  Provider: ").Append(Provider).Append("\n");
             sb.Append("}\n");
@@ -162,11 +164,6 @@ namespace Okta.Sdk.Model
                     this.FactorProfileId.Equals(input.FactorProfileId))
                 ) && base.Equals(input) && 
                 (
-                    this.FactorType == input.FactorType ||
-                    (this.FactorType != null &&
-                    this.FactorType.Equals(input.FactorType))
-                ) && base.Equals(input) && 
-                (
                     this.Profile == input.Profile ||
                     (this.Profile != null &&
                     this.Profile.Equals(input.Profile))
@@ -190,10 +187,6 @@ namespace Okta.Sdk.Model
                 if (this.FactorProfileId != null)
                 {
                     hashCode = (hashCode * 59) + this.FactorProfileId.GetHashCode();
-                }
-                if (this.FactorType != null)
-                {
-                    hashCode = (hashCode * 59) + this.FactorType.GetHashCode();
                 }
                 if (this.Profile != null)
                 {

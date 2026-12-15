@@ -49,8 +49,18 @@
         {{#deprecated}}
         [Obsolete]
         {{/deprecated}}
-        
+        {{#vendorExtensions.x-sync-parent}}
+        public new {{{datatypeWithEnum}}} {{name}}
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.{{name}} == null ? null : new {{{datatypeWithEnum}}}(base.{{name}});
+            set => base.{{name}} = value?.Value;
+        }
+        {{/vendorExtensions.x-sync-parent}}
+        {{^vendorExtensions.x-sync-parent}}
+
         public {{#vendorExtensions.x-override-parent}}new {{/vendorExtensions.x-override-parent}}{{{complexType}}}{{^complexType}}{{{datatypeWithEnum}}}{{/complexType}}{{^isContainer}}{{^required}}{{^isEnum}}?{{/isEnum}}{{/required}}{{/isContainer}} {{name}} { get; set; }
+        {{/vendorExtensions.x-sync-parent}}
         {{#vendorExtensions.x-override-parent}}
 
         /// <summary>
@@ -171,7 +181,17 @@
         {{#deprecated}}
         [Obsolete]
         {{/deprecated}}
+        {{#vendorExtensions.x-sync-parent}}
+        public new {{{dataType}}} {{name}}
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.{{name}} is Newtonsoft.Json.Linq.JToken token ? token.ToObject<{{{dataType}}}>() : base.{{name}} as {{{dataType}}};
+            set => base.{{name}} = value;
+        }
+        {{/vendorExtensions.x-sync-parent}}
+        {{^vendorExtensions.x-sync-parent}}
         public {{{dataType}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        {{/vendorExtensions.x-sync-parent}}
 
         {{#isReadOnly}}
         /// <summary>

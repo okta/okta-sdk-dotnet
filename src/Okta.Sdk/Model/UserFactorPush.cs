@@ -86,14 +86,23 @@ namespace Okta.Sdk.Model
         /// Gets or Sets Provider
         /// </summary>
         [DataMember(Name = "provider", EmitDefaultValue = true)]
-        
-        public ProviderEnum Provider { get; set; }
+        public new ProviderEnum Provider
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Provider == null ? null : new ProviderEnum(base.Provider);
+            set => base.Provider = value?.Value;
+        }
         
         /// <summary>
         /// Gets or Sets Profile
         /// </summary>
         [DataMember(Name = "profile", EmitDefaultValue = true)]
-        public UserFactorPushProfile Profile { get; set; }
+        public new UserFactorPushProfile Profile
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Profile is Newtonsoft.Json.Linq.JToken token ? token.ToObject<UserFactorPushProfile>() : base.Profile as UserFactorPushProfile;
+            set => base.Profile = value;
+        }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -92,20 +92,23 @@ namespace Okta.Sdk.Model
         /// Gets or Sets Provider
         /// </summary>
         [DataMember(Name = "provider", EmitDefaultValue = true)]
+        public new ProviderEnum Provider
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Provider == null ? null : new ProviderEnum(base.Provider);
+            set => base.Provider = value?.Value;
+        }
         
-        public ProviderEnum Provider { get; set; }
-        
-        /// <summary>
-        /// Gets or Sets FactorType
-        /// </summary>
-        [DataMember(Name = "factorType", EmitDefaultValue = true)]
-        public Object FactorType { get; set; }
-
         /// <summary>
         /// Gets or Sets Profile
         /// </summary>
         [DataMember(Name = "profile", EmitDefaultValue = true)]
-        public UserFactorTokenProfile Profile { get; set; }
+        public new UserFactorTokenProfile Profile
+        {
+            // Backed by the base class property so the value is visible through a base-typed reference.
+            get => base.Profile is Newtonsoft.Json.Linq.JToken token ? token.ToObject<UserFactorTokenProfile>() : base.Profile as UserFactorTokenProfile;
+            set => base.Profile = value;
+        }
 
         /// <summary>
         /// Gets or Sets Verify
@@ -122,7 +125,6 @@ namespace Okta.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class UserFactorToken {\n");
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
-            sb.Append("  FactorType: ").Append(FactorType).Append("\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
             sb.Append("  Provider: ").Append(Provider).Append("\n");
             sb.Append("  Verify: ").Append(Verify).Append("\n");
@@ -162,11 +164,6 @@ namespace Okta.Sdk.Model
             }
             return base.Equals(input) && 
                 (
-                    this.FactorType == input.FactorType ||
-                    (this.FactorType != null &&
-                    this.FactorType.Equals(input.FactorType))
-                ) && base.Equals(input) && 
-                (
                     this.Profile == input.Profile ||
                     (this.Profile != null &&
                     this.Profile.Equals(input.Profile))
@@ -192,10 +189,6 @@ namespace Okta.Sdk.Model
             {
                 int hashCode = base.GetHashCode();
                 
-                if (this.FactorType != null)
-                {
-                    hashCode = (hashCode * 59) + this.FactorType.GetHashCode();
-                }
                 if (this.Profile != null)
                 {
                     hashCode = (hashCode * 59) + this.Profile.GetHashCode();
