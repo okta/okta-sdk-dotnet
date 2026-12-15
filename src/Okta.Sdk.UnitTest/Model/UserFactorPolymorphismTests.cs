@@ -124,5 +124,51 @@ namespace Okta.Sdk.UnitTest.Model
             factor.Provider.Should().Be(UserFactorWebAuthn.ProviderEnum.FIDO);
             factor.Profile.AuthenticatorName.Should().Be("YubiKey");
         }
+
+        [Fact]
+        public void SubtypeFactorType_ShouldStayObjectTypedForBinaryCompatibility()
+        {
+            typeof(UserFactorEmail).GetProperty(nameof(UserFactorEmail.FactorType), typeof(object))
+                .Should().NotBeNull("the subtype FactorType property shipped as Object in 10.x");
+        }
+
+        [Fact]
+        public void SubtypeFactorType_ShouldReadThroughToBase()
+        {
+            var email = (UserFactorEmail)Deserialize()[0];
+            UserFactor baseRef = email;
+
+            email.FactorType.Should().BeSameAs(baseRef.FactorType);
+            email.FactorType.Should().Be(UserFactorType.Email);
+        }
+
+        [Theory]
+        [InlineData("email")]
+        [InlineData(null)]
+        public void SettingSubtypeFactorTypeFromString_ShouldUpdateBase(string value)
+        {
+            var email = new UserFactorEmail();
+            UserFactor baseRef = email;
+
+            email.FactorType = value;
+
+            if (value == null)
+            {
+                baseRef.FactorType.Should().BeNull();
+            }
+            else
+            {
+                baseRef.FactorType.Should().Be(UserFactorType.Email);
+            }
+        }
+
+        [Fact]
+        public void SettingBaseFactorType_ShouldBeVisibleOnSubtype()
+        {
+            var totp = new UserFactorTokenSoftwareTOTP();
+            ((UserFactor)totp).FactorType = UserFactorType.Tokensoftwaretotp;
+
+            totp.FactorType.Should().Be(UserFactorType.Tokensoftwaretotp);
+        }
     }
 }

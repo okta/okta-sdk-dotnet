@@ -77534,6 +77534,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: call
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorCallProfile'
@@ -77563,6 +77566,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: email
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorEmailProfile'
@@ -77766,6 +77772,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: sms
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorSMSProfile'
@@ -77789,6 +77798,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: question
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorSecurityQuestionProfile'
@@ -77887,6 +77899,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: token
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorTokenProfile'
@@ -77915,6 +77930,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: token:hotp
+              x-sync-parent-type: UserFactorType
             factorProfileId:
               description: ID of an existing Custom TOTP factor profile. To create this, see [Custom TOTP factor](https://help.okta.com/okta_help.htm?id=ext-mfa-totp).
               type: string
@@ -77939,6 +77957,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: token:hardware
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorTokenProfile'
@@ -77967,6 +77988,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: token:software:totp
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorTokenProfile'
@@ -78023,6 +78047,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: u2f
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorU2FProfile'
@@ -78210,6 +78237,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: web
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorWebProfile'
@@ -78224,6 +78254,9 @@ components:
         - $ref: '#/components/schemas/UserFactor'
         - type: object
           properties:
+            factorType:
+              example: webauthn
+              x-sync-parent-type: UserFactorType
             profile:
               allOf:
                 - $ref: '#/components/schemas/UserFactorWebAuthnProfile'

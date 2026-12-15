@@ -189,8 +189,18 @@
             set => base.{{name}} = value;
         }
         {{/vendorExtensions.x-sync-parent}}
+        {{#vendorExtensions.x-sync-parent-type}}
+        public new {{{dataType}}} {{name}}
+        {
+            // Kept as {{{dataType}}} for binary compatibility; backed by the base class property so the value is visible through a base-typed reference.
+            get => base.{{name}};
+            set => base.{{name}} = value == null ? null : value as {{{vendorExtensions.x-sync-parent-type}}} ?? new {{{vendorExtensions.x-sync-parent-type}}}(value.ToString());
+        }
+        {{/vendorExtensions.x-sync-parent-type}}
         {{^vendorExtensions.x-sync-parent}}
+        {{^vendorExtensions.x-sync-parent-type}}
         public {{{dataType}}} {{name}} { get; {{#isReadOnly}}private {{/isReadOnly}}set; }
+        {{/vendorExtensions.x-sync-parent-type}}
         {{/vendorExtensions.x-sync-parent}}
 
         {{#isReadOnly}}
