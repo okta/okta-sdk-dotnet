@@ -111,7 +111,7 @@ namespace Okta.Sdk.Model
         public new UserFactorSMSProfile Profile
         {
             // Backed by the base class property so the value is visible through a base-typed reference.
-            get => base.Profile is Newtonsoft.Json.Linq.JToken token ? token.ToObject<UserFactorSMSProfile>() : base.Profile as UserFactorSMSProfile;
+            get { if (base.Profile is Newtonsoft.Json.Linq.JToken token) { base.Profile = token.ToObject<UserFactorSMSProfile>(); } return base.Profile as UserFactorSMSProfile; } // convert once and cache so later reads and mutations hit the same instance
             set => base.Profile = value;
         }
 

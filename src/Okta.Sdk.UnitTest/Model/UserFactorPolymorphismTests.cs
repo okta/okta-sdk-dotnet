@@ -170,5 +170,19 @@ namespace Okta.Sdk.UnitTest.Model
 
             totp.FactorType.Should().Be(UserFactorType.Tokensoftwaretotp);
         }
+
+        [Fact]
+        public void SubtypeProfile_ShouldConvertRawBaseProfileOnceAndKeepMutations()
+        {
+            var email = new UserFactorEmail();
+            ((UserFactor)email).Profile = JObject.Parse(@"{ ""email"": ""raw@example.com"" }");
+
+            var first = email.Profile;
+            first.Email.Should().Be("raw@example.com");
+            email.Profile.Should().BeSameAs(first);
+
+            first.Email = "changed@example.com";
+            email.Profile.Email.Should().Be("changed@example.com");
+        }
     }
 }

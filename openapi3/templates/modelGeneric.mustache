@@ -185,7 +185,7 @@
         public new {{{dataType}}} {{name}}
         {
             // Backed by the base class property so the value is visible through a base-typed reference.
-            get => base.{{name}} is Newtonsoft.Json.Linq.JToken token ? token.ToObject<{{{dataType}}}>() : base.{{name}} as {{{dataType}}};
+            get { if (base.{{name}} is Newtonsoft.Json.Linq.JToken token) { base.{{name}} = token.ToObject<{{{dataType}}}>(); } return base.{{name}} as {{{dataType}}}; } // convert once and cache so later reads and mutations hit the same instance
             set => base.{{name}} = value;
         }
         {{/vendorExtensions.x-sync-parent}}

@@ -100,7 +100,7 @@ namespace Okta.Sdk.Model
         public new UserFactorPushProfile Profile
         {
             // Backed by the base class property so the value is visible through a base-typed reference.
-            get => base.Profile is Newtonsoft.Json.Linq.JToken token ? token.ToObject<UserFactorPushProfile>() : base.Profile as UserFactorPushProfile;
+            get { if (base.Profile is Newtonsoft.Json.Linq.JToken token) { base.Profile = token.ToObject<UserFactorPushProfile>(); } return base.Profile as UserFactorPushProfile; } // convert once and cache so later reads and mutations hit the same instance
             set => base.Profile = value;
         }
 
