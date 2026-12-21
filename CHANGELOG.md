@@ -1,13 +1,17 @@
 # Changelog
 Running changelog of releases since `3.1.1`
 
-## Unreleased
+## 10.1.2
 
 ### Bug Fixes
 
 | Issue | Problem | Fix |
 |-------|---------|-----|
 | [#789](https://github.com/okta/okta-sdk-dotnet/issues/789) | `FactorType`, `Provider` and `Profile` were `null` when a factor returned by `ListFactors` was read through its `UserFactor` base type, because the factor subtypes redeclared these properties | The subtypes' `FactorType` (still typed `Object` for binary compatibility), `Provider` and `Profile` properties now read and write the base class values, so the base and subtype views return the same data |
+
+### Changes
+
+- Updated `Microsoft.Extensions.Configuration` to `11.0.0`, `Microsoft.Bcl.AsyncInterfaces` and `System.Text.Json` to `11.0.1`, `RestSharp` to `114.1.0`, and `Polly` to `8.9.1`
 
 ## 10.1.1
 
